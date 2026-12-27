@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; media-src blob:; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <title>영상에 글자 넣기 · seamcut-compose</title>
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="../app.js"></script>
+</head>
+<body>
+  <header>
+    <strong><img src="../icon.svg" width="28" height="28" alt="">seamcut-compose</strong>
+    <a id="language" href="../" lang="en">English</a>
+  </header>
+  <main>
+    <h1>영상에 글자 넣기</h1>
+    <p>글자가 보일 시간을 정합니다. 화면 비율을 바꾸면 영상 전체를 다시 그립니다.</p>
+    <div class="pick">
+      <label class="action">영상 열기
+        <input id="file" type="file" disabled accept=".mp4,.mov,.m4v,.mkv" >
+      </label>
+      <span id="filename">MP4 · MOV · MKV</span>
+    </div>
+    <section id="workspace" hidden>
+      <video id="preview" muted playsinline preload="metadata" aria-label="원본 영상 미리보기"></video>
+      <div class="player">
+        <button id="play">재생</button>
+        <input id="seek" type="range" step="0.001" min="0" value="0" aria-label="원본 영상 위치">
+        <output id="time"></output>
+      </div>
+      <p class="quiet">원본을 무음으로 미리 봅니다. 저장한 영상에는 원래 소리가 포함됩니다.</p>
+      <div id="options">
+        
+          <label class="wide">글자<input id="title" maxlength="500" value="첫 장면"></label>
+          <label>시작(초)<input id="from" type="number" min="0" step="0.001" value="0"></label>
+          <label>끝(초)<input id="to" type="number" min="0" step="0.001"></label>
+          <label>화면 비율<select id="ratio">
+            <option value="original">원본</option><option value="square">1:1</option>
+            <option value="portrait">9:16</option></select></label>
+      </div>
+      <div class="actions">
+        <button id="save" class="action" disabled>영상 만들기</button>
+        <progress id="progress" max="1" hidden aria-label="진행률"></progress>
+        <a id="download" hidden>결과 다운로드</a>
+      </div>
+    </section>
+    <p role="status" id="status"></p>
+  </main>
+  <footer><span>파일은 이 브라우저 안에서만 처리합니다.</span>
+    <a href="../THIRD-PARTY.txt">라이선스 고지</a>
+  </footer>
+</body></html>

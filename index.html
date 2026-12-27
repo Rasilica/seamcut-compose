@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; media-src blob:; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <title>Add a title · seamcut-compose</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <strong><img src="icon.svg" width="28" height="28" alt="">seamcut-compose</strong>
+    <a id="language" href="ko/" lang="ko">한국어</a>
+  </header>
+  <main>
+    <h1>Add a title</h1>
+    <p>Choose when the title appears. Changing the frame shape redraws the whole video.</p>
+    <div class="pick">
+      <label class="action">Open video
+        <input id="file" type="file" disabled accept=".mp4,.mov,.m4v,.mkv" >
+      </label>
+      <span id="filename">MP4 · MOV · MKV</span>
+    </div>
+    <section id="workspace" hidden>
+      <video id="preview" muted playsinline preload="metadata" aria-label="Source preview"></video>
+      <div class="player">
+        <button id="play">Play</button>
+        <input id="seek" type="range" step="0.001" min="0" value="0" aria-label="Source position">
+        <output id="time"></output>
+      </div>
+      <p class="quiet">Muted source preview. The export keeps the original audio.</p>
+      <div id="options">
+        
+          <label class="wide">Title<input id="title" maxlength="500" value="Opening scene"></label>
+          <label>Start (s)<input id="from" type="number" min="0" step="0.001" value="0"></label>
+          <label>End (s)<input id="to" type="number" min="0" step="0.001"></label>
+          <label>Aspect ratio<select id="ratio">
+            <option value="original">Original</option><option value="square">1:1</option>
+            <option value="portrait">9:16</option></select></label>
+      </div>
+      <div class="actions">
+        <button id="save" class="action" disabled>Export video</button>
+        <progress id="progress" max="1" hidden aria-label="Progress"></progress>
+        <a id="download" hidden>Download result</a>
+      </div>
+    </section>
+    <p role="status" id="status"></p>
+  </main>
+  <footer><span>Your files stay in this browser.</span>
+    <a href="THIRD-PARTY.txt">Third-party notices</a>
+  </footer>
+</body></html>
